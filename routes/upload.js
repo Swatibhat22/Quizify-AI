@@ -3,6 +3,8 @@ import "dotenv/config";
 import express from "express";
 import multer from "multer";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
+pdfjs.GlobalWorkerOptions.workerSrc =
+    import.meta.resolve("pdfjs-dist/legacy/build/pdf.worker.mjs");
 
 const router = express.Router();
 
