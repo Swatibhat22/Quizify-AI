@@ -3,8 +3,8 @@ import express from "express";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
-import generateRouter from "./api/generate.js";
-import uploadRouter from "./api/upload.js";
+import generateRouter from "./routes/generate.js";
+import uploadRouter from "./routes/upload.js";
 
 dotenv.config();
 
