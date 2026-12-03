@@ -8,10 +8,12 @@ const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
 });
 
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+
 // Function to generate AI content
 async function generateAI(prompt) {
     const response = await ai.models.generateContent({
-        model: process.env.GEMINI_MODEL,
+        model: GEMINI_MODEL,
         contents: prompt,
         config: {
             responseMimeType: "application/json",
