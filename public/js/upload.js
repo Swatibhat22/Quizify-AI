@@ -11,12 +11,13 @@ const flashBtn = document.getElementById("flashBtn");
 // PDF UPLOAD AND EXTRACTION
 uploadBtn.addEventListener("click", async () => {
     const file = pdfFile.files[0];
-    sessionStorage.setItem("uploadedFileName", file.name);
 
     if (!file) {
         status.textContent = "Please select a PDF file.";
         return;
     }
+
+    sessionStorage.setItem("uploadedFileName", file.name);
 
     const formData = new FormData();
     formData.append("file", file);
@@ -30,10 +31,22 @@ uploadBtn.addEventListener("click", async () => {
             body: formData
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch (error) {
+            console.error("Server response:", responseText);
+
+            throw new Error(
+                `Server returned an unexpected response. Status: ${response.status}. Check Vercel logs.`
+            );
+        }
 
         if (!response.ok) {
-            throw new Error(data.error);
+            throw new Error(data.error || "PDF upload failed.");
         }
 
         notes.value = data.extractedText;
