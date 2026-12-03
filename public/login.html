@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Quizify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>✦</span> Quizify AI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="signup.html" class="nav-login">Sign Up</a>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+            <span class="tag">WELCOME BACK</span>
+
+            <h2>Login to Quizify AI</h2>
+            <p>Continue your learning journey.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Login
+                </button>
+
+                <p id="authMessage"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </p>
+        </div>
+    </section>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

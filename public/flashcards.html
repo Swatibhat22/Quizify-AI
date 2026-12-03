@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Quizify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .flashcard-page {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .flashcard {
+            min-height: 220px;
+            background: #f2edff;
+            border: 2px solid #9b7bea;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            margin: 30px 0;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .flashcard-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        #progress {
+            margin: 15px 0;
+            color: #7048dc;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">✦ Quizify AI</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <main class="flashcard-page">
+        <h1>Your Flashcards</h1>
+        <p>Click the card to reveal the answer.</p>
+
+        <p id="progress"></p>
+
+        <div class="flashcard" id="flashcard">
+            Loading flashcards...
+        </div>
+
+        <div class="flashcard-buttons">
+            <button class="btn btn-secondary" id="prevBtn">Previous</button>
+            <button class="btn btn-primary" id="flipBtn">Show Answer</button>
+            <button class="btn btn-secondary" id="nextBtn">Next</button>
+        </div>
+
+        <p id="flashStatus"></p>
+    </main>
+
+    <script src="js/flashcards.js"></script>
+</body>
+</html>

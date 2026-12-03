@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Quizify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    .dashboard {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 20px;
+        color: #f5f5f5;
+    }
+
+    /* PDF Upload Section */
+    .upload-box {
+        border: 2px dashed #c6ff00;
+        background: #141414;
+        border-radius: 15px;
+        padding: 45px 20px;
+        text-align: center;
+        margin-top: 25px;
+        color: #f5f5f5;
+    }
+
+    .upload-box h2,
+    .upload-box h3,
+    .upload-box p {
+        color: #f5f5f5;
+    }
+
+    .upload-box input {
+        margin: 20px auto;
+        display: block;
+        color: #f5f5f5;
+    }
+
+    /* Extracted PDF Text */
+    .notes-preview {
+        margin-top: 25px;
+        width: 100%;
+        min-height: 180px;
+        padding: 15px;
+        background: #101010;
+        color: #f5f5f5;
+        border: 1px solid #333;
+        border-radius: 10px;
+        resize: vertical;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .notes-preview::placeholder {
+        color: #888;
+    }
+
+    /* Quiz Settings */
+    .settings {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 25px 0;
+    }
+
+    .settings select {
+        padding: 12px;
+        background: #141414;
+        color: #f5f5f5;
+        border: 1px solid #444;
+        border-radius: 8px;
+    }
+
+    #status {
+        margin-top: 15px;
+        color: #c6ff00;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    /* Quiz Questions */
+    #quizContainer,
+    .quiz-container {
+        background: #101010;
+        color: #f5f5f5;
+        border: 1px solid #292929;
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 25px;
+    }
+
+    #quizContainer h2,
+    #quizContainer h3,
+    #quizContainer p,
+    #quizContainer label,
+    .quiz-container h2,
+    .quiz-container h3,
+    .quiz-container p,
+    .quiz-container label {
+        color: #f5f5f5;
+    }
+
+    #quizContainer input,
+    .quiz-container input {
+        accent-color: #c6ff00;
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">✦ Quizify AI</a>
+        <a href="index.html">Home</a>
+        <button id="logoutBtn" class="btn btn-primary">
+            Logout
+        </button>
+    </nav>
+
+    <main class="dashboard">
+
+        <h1>Welcome to Quizify AI 👋</h1>
+        <p>Upload your notes and generate learning materials.</p>
+
+        <div class="upload-box">
+            <h2>📄 Upload Your Lecture Notes</h2>
+            <p>Select a PDF file from your device.</p>
+
+            <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+            <button class="btn btn-primary" id="uploadBtn">
+                Upload and Extract Text
+            </button>
+        </div>
+
+        <p id="status"></p>
+
+        <h3>Extracted Notes</h3>
+
+        <textarea
+            id="notes"
+            class="notes-preview"
+            placeholder="Your extracted notes will appear here. You can also paste or edit your notes."
+        ></textarea>
+
+        <div class="settings">
+            <div>
+                <label>Difficulty</label><br>
+                <select id="difficulty">
+                    <option>Easy</option>
+                    <option selected>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Number of questions/cards</label><br>
+                <select id="count">
+                    <option>5</option>
+                    <option selected>10</option>
+                    <option>15</option>
+                    <option>20</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="quizBtn">
+                Generate Quiz
+            </button>
+
+            
+        </div>
+
+    </main>
+
+    <script src="js/upload.js"></script>
+    <script type="module" src="js/dashboard-auth.js"></script>
+</body>
+</html>

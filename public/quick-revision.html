@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Revision - Quizify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>✦</span> Quizify AI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Quiz Generator</a>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="section-heading">
+            <span class="tag">QUICK REVISION</span>
+            <h2>Turn Your Notes Into Flashcards</h2>
+            <p>Upload your lecture PDF and revise important concepts quickly.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📄 Upload Your Notes</h3>
+
+            <input
+                type="file"
+                id="pdfFile"
+                accept=".pdf,application/pdf"
+            >
+
+            <button class="btn btn-primary" id="uploadBtn">
+                Upload PDF
+            </button>
+
+            <p id="status"></p>
+
+            <h3>📝 Your Notes</h3>
+
+            <textarea
+                id="notes"
+                rows="10"
+                placeholder="Your extracted notes will appear here. You can also paste your notes..."
+            ></textarea>
+
+            <h3>Number of Flashcards</h3>
+
+            <select id="count">
+                <option value="5">5 Flashcards</option>
+                <option value="10" selected>10 Flashcards</option>
+                <option value="15">15 Flashcards</option>
+                <option value="20">20 Flashcards</option>
+            </select>
+
+            <button class="btn btn-primary" id="flashBtn">
+                Generate Flashcards →
+            </button>
+        </div>
+    </section>
+
+    <script src="js/quick-revision.js"></script>
+
+</body>
+</html>

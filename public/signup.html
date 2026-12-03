@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Quizify AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>✦</span> Quizify AI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html" class="nav-login">Login</a>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+            <span class="tag">CREATE ACCOUNT</span>
+
+            <h2>Join Quizify AI</h2>
+            <p>Create an account to start learning smarter.</p>
+
+            <form id="signupForm">
+
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Create Account
+                </button>
+
+                <p id="authMessage"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+        </div>
+    </section>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

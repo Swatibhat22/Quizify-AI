@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analysis - Quizify AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span>✦</span> Quizify AI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="performance-container">
+
+        <h1>Performance Analysis</h1>
+        <p>Track your quiz scores and monitor your learning progress.</p>
+
+        <section class="performance-stats">
+
+            <div class="performance-card">
+                <h3>Total Quizzes Attempted</h3>
+                <h2 id="totalAttempts">0</h2>
+            </div>
+
+            <div class="performance-card">
+                <h3>Average Score</h3>
+                <h2 id="averageScore">0%</h2>
+            </div>
+
+            <div class="performance-card">
+                <h3>Best Score</h3>
+                <h2 id="bestScore">0%</h2>
+            </div>
+
+        </section>
+
+        <section class="performance-chart">
+            <h2>Your Performance Progress</h2>
+            <canvas id="performanceChart"></canvas>
+            <p id="emptyMessage" style="display: none;">
+                You haven't attempted any quizzes yet. Complete a quiz to see your progress!
+            </p>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/performance.js"></script>
+
+</body>
+</html>
